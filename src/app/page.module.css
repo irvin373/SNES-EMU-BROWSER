@@ -1,17 +1,18 @@
-.page {
-  min-block-size: 100dvb;
-  display: grid;
-  place-content: center;
-  padding: var(--space-4);
-  background-color: var(--color-room);
+.stage {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--space-4);
 }
 
-.title {
-  margin: 0;
-  font-family: var(--font-osd);
-  font-size: var(--size-osd-xl);
-  line-height: 1.1;
-  color: var(--color-phosphor);
-  text-align: center;
-  text-wrap: balance;
+.canvasIdle {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 1000px) {
+  .stage {
+    flex-direction: column;
+    align-items: center;
+  }
 }
