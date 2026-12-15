@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow_Condensed, Silkscreen } from "next/font/google";
 import type { ReactNode } from "react";
+import { COPY } from "./copy";
 import "../ui/tokens.css";
 import "./globals.css";
 
@@ -21,7 +22,7 @@ const barlowCondensed = Barlow_Condensed({
 });
 
 export const metadata: Metadata = {
-  title: "snes-web",
+  title: COPY.pageTitles.noSignal,
 };
 
 export default function RootLayout({
