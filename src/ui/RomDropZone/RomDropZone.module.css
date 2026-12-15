@@ -1,0 +1,12 @@
+.dropzone {
+  position: absolute;
+  inset: 0;
+  border: 3px dashed transparent;
+  border-radius: var(--radius-screen);
+  z-index: 1;
+}
+
+.dropzoneOver {
+  border-color: var(--color-phosphor);
+  background: rgba(184, 242, 223, 0.08);
+}

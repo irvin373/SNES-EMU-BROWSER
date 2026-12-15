@@ -13,7 +13,14 @@ body {
 body {
   min-block-size: 100dvb;
   background-color: var(--color-room);
+  background-image: radial-gradient(
+    ellipse at 50% 40%,
+    var(--color-room-glow) 0%,
+    var(--color-room) 60%
+  );
   color: var(--color-phosphor);
+  display: grid;
+  place-items: center;
   font-family: var(--font-plate);
   line-height: 1.5;
 }

@@ -45,8 +45,8 @@ describe("RootLayout", () => {
     ]);
   });
 
-  it("renders html[lang='es'] with both font variables, title 'snes-web', tokens.css import, and no external Google Fonts links", () => {
-    expect(metadata.title).toBe("snes-web");
+  it("renders html[lang='es'] with both font variables, landing screen title, tokens.css import, and no external Google Fonts links", () => {
+    expect(metadata.title).toBe("Sin señal · snes-web");
 
     const html = renderToStaticMarkup(
       <RootLayout>
