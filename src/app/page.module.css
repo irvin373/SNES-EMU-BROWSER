@@ -1,0 +1,17 @@
+.page {
+  min-block-size: 100dvb;
+  display: grid;
+  place-content: center;
+  padding: var(--space-4);
+  background-color: var(--color-room);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-osd);
+  font-size: var(--size-osd-xl);
+  line-height: 1.1;
+  color: var(--color-phosphor);
+  text-align: center;
+  text-wrap: balance;
+}
