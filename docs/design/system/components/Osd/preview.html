@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osd · snes-web</title>
+<link rel="stylesheet" href="../bundle.css">
+</head>
+<body>
+<div class="stage" style="flex-wrap:wrap;align-items:flex-start">
+  <div class="crt crt--on" style="width:360px"><div class="crt__bezel"><div class="crt__screen">
+    <div class="crt__game" style="background:linear-gradient(#5C94FC 70%,#C84C0C 70%)"></div>
+    <div class="osd osd--paused" role="status"><p class="osd__title">Pausa</p><p class="osd__hint">Pulsa Pausa para seguir</p></div>
+  </div></div></div>
+  <div class="crt" style="width:360px"><div class="crt__bezel"><div class="crt__screen">
+    <div class="osd osd--error" role="alert"><p class="osd__title">Archivo no válido</p><p class="osd__text">Este archivo no es un ROM de SNES. Elige un archivo .sfc o .smc.</p><button class="osd-btn">Elegir otro ROM</button></div>
+  </div></div></div>
+  <div class="crt crt--on" style="width:360px"><div class="crt__bezel"><div class="crt__screen">
+    <div class="crt__game" style="background:linear-gradient(#5C94FC 70%,#C84C0C 70%)"></div>
+    <div class="osd osd--corner" role="status">Sin sonido</div>
+  </div></div></div>
+</div>
+</body></html>
