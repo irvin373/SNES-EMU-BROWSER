@@ -14,7 +14,7 @@ Comparable apps and reusable emulator projects studied in discovery (2026-12-15)
 
 | Project | License | Integration | Notes |
 |---|---|---|---|
-| Nostalgist.js (`nostalgist` on npm) | MIT (library); core keeps its own license | Programmatic JS/TS API: launch a core with a ROM on a canvas | Runs RetroArch Emscripten cores (e.g. `snes9x`); by default fetches cores from jsDelivr, can be self-hosted |
+| **Chosen:** Nostalgist.js (`nostalgist` on npm) | MIT (library); core keeps its own license | Programmatic JS/TS API: launch a core with a ROM on a canvas | Runs RetroArch Emscripten cores (e.g. `snes9x`); by default fetches cores from jsDelivr, can be self-hosted |
 | EmulatorJS (`@emulatorjs/core-snes9x`) | GPL-3.0 | Global config + loader script, own UI | Most features out of the box |
 | snes9x2005 WASM builds | Snes9x license | Low-level, build it yourself | Leanest, most work |
 
