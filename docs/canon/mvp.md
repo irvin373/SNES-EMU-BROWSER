@@ -1,6 +1,6 @@
 # MVP
 
-Status: draft (proposed 2026-12-15, awaiting `/approved` on issue #1)
+Status: approved 2026-12-15 (Irvin, `/approved` in session, recorded on issue #1)
 
 | # | Feature | Why it is in the MVP | Size | Becomes epic |
 |---|---|---|---|---|
