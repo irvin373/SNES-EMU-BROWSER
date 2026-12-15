@@ -6,14 +6,18 @@
 :root {
   --room: #1E1B33;
   --room-glow: #2E3A63;
-  --casing: #CDC4B1;
-  --casing-shade: #9C927E;
-  --casing-ink: #3B362D;
+  --primary: #FF4273;
+  --casing: #FF4273;
+  --casing-light: #FF7A9A;
+  --casing-shade: #C2284F;
+  --casing-pressed: #D8335F;
+  --casing-ink: #2B0A16;
+  --paper: #FFE3EA;
   --glass: #1F2B28;
   --phosphor: #B8F2DF;
   --phosphor-dim: #5E9C8B;
-  --led-on: #FF5A3C;
-  --led-off: #5A2A22;
+  --error: #FFB547;
+  --led-off: #5C1428;
   --font-osd: "Silkscreen", monospace;
   --font-plate: "Barlow Condensed", "Arial Narrow", sans-serif;
 }
@@ -43,7 +47,7 @@ body {
   background: var(--casing);
   border-radius: 28px;
   padding: 24px 24px 16px;
-  box-shadow: inset 0 2px 0 #E6DECD, inset 0 -6px 0 var(--casing-shade), 0 30px 60px rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 2px 0 var(--casing-light), inset 0 -6px 0 var(--casing-shade), 0 30px 60px rgba(0, 0, 0, 0.55);
   width: min(720px, 92vw);
 }
 
@@ -83,7 +87,7 @@ body {
 
 .crt--on .crt__screen { animation: power-on 320ms ease-out; }
 
-.crt--on { box-shadow: inset 0 2px 0 #E6DECD, inset 0 -6px 0 var(--casing-shade), 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 80px 10px rgba(46, 58, 99, 0.9); }
+.crt--on { box-shadow: inset 0 2px 0 var(--casing-light), inset 0 -6px 0 var(--casing-shade), 0 30px 60px rgba(0, 0, 0, 0.55), 0 0 80px 10px rgba(46, 58, 99, 0.9); }
 
 @keyframes power-on {
   0% { clip-path: inset(49.5% 0 49.5% 0); filter: brightness(3); }
@@ -122,7 +126,7 @@ body {
   box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.5);
 }
 
-.led--on { background: var(--led-on); box-shadow: 0 0 8px var(--led-on); }
+.led--on { background: var(--phosphor); box-shadow: 0 0 8px var(--phosphor); }
 
 .crt__buttons { display: flex; gap: 16px; }
 
@@ -146,7 +150,7 @@ body {
   width: 44px;
   height: 22px;
   border-radius: 6px;
-  background: #DCD4C2;
+  background: var(--casing-light);
   box-shadow: 0 4px 0 var(--casing-shade);
   transform: translateY(0);
   transition: transform 60ms, box-shadow 60ms;
@@ -156,7 +160,7 @@ body {
 .panel-btn[aria-pressed="true"] .panel-btn__cap {
   transform: translateY(3px);
   box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.35), 0 1px 0 var(--casing-shade);
-  background: #B3A992;
+  background: var(--casing-pressed);
 }
 
 .panel-btn:focus-visible { outline: none; }
@@ -185,7 +189,7 @@ body {
 .osd__text { font-size: 18px; margin: 0; max-width: 32ch; line-height: 1.4; }
 .osd__hint { font-size: 14px; margin: 0; color: var(--phosphor-dim); text-shadow: none; }
 
-.osd--error .osd__title { color: var(--led-on); text-shadow: 0 0 6px rgba(255, 90, 60, 0.6); }
+.osd--error .osd__title { color: var(--error); text-shadow: 0 0 6px rgba(255, 181, 71, 0.6); }
 
 .osd--corner { /* small status in the top-right corner, e.g. "Sin sonido" */
   inset: 16px 20px auto auto;
@@ -200,14 +204,14 @@ body {
 .osd-btn {
   font-family: var(--font-osd);
   font-size: 18px;
-  color: var(--glass);
-  background: var(--phosphor);
+  color: var(--casing-ink);
+  background: var(--primary);
   border: 0;
   padding: 10px 18px;
   cursor: pointer;
 }
 
-.osd-btn:hover { background: #FFFFFF; }
+.osd-btn:hover { background: var(--casing-light); }
 .osd-btn:focus-visible { outline: 3px solid var(--phosphor); outline-offset: 4px; }
 
 /* ---------- RomDropZone ---------- */
@@ -216,7 +220,7 @@ body {
 
 /* ---------- ControlsLegend ---------- */
 .legend {
-  background: var(--casing);
+  background: var(--paper);
   color: var(--casing-ink);
   border-radius: 6px;
   padding: 16px 18px;

@@ -1,6 +1,6 @@
 # snes-web — design system
 
-A 90s CRT television in a dark living room. The game is the picture on the TV; everything else is the TV itself.
+A pink (`#FF4273`) 90s CRT television in a dark living room. The game is the picture on the TV; everything else is the TV itself.
 
 ## Principles
 
@@ -29,4 +29,4 @@ A 90s CRT television in a dark living room. The game is the picture on the TV; e
 - Every panel button is a real `<button>` with a visible label and a visible focus ring.
 - Pause and sound buttons use `aria-pressed`.
 - The OSD region is `role="status"` (`role="alert"` for errors) so screen readers announce it.
-- Contrast: plate text `casing-ink` on `casing` and OSD text `phosphor` on `glass` both exceed 4.5:1.
+- Contrast: `casing-ink` on `primary` 5.4:1, `phosphor` on `glass` and `error` on `glass` exceed 4.5:1. Never put small `primary` text on `glass` (4.4:1).
