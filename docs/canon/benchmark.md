@@ -20,6 +20,6 @@ Comparable apps and reusable emulator projects studied in discovery (2026-12-15)
 
 Snes9x core license: free for non-commercial use only. Compatible with this project (public, non-commercial demo); it would block any later monetization.
 
-Our difference, in one sentence: {{pending round 2}}
+Our difference, in one sentence: open a link, drop your ROM and play instantly in the browser — nothing to install, no account, and the ROM never leaves your device.
 
 Sources: npmjs.com/package/@emulatorjs/core-snes9x, github.com/EmulatorJS/EmulatorJS, nostalgist.js.org, github.com/nekocode/webretro, docs.libretro.com/development/licenses, en.wikipedia.org/wiki/Snes9x
