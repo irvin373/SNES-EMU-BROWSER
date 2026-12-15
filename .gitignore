@@ -163,6 +163,13 @@ vite.config.ts.timestamp-*
 # Generated design tokens
 src/ui/tokens.css
 
+# Next.js generated TypeScript env file (per scaffold)
+next-env.d.ts
+
+# Playwright test artifacts
+playwright-report/
+test-results/
+
 # SNES ROMs: never commit or deploy (copyrighted content)
 *.sfc
 *.smc
