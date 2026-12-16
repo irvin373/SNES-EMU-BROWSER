@@ -9,6 +9,8 @@ export interface OsdProps {
   hint?: string;
   actionLabel?: string;
   onAction?: () => void;
+  secondaryActionLabel?: string;
+  onSecondaryAction?: () => void;
 }
 
 export function Osd({
@@ -18,6 +20,8 @@ export function Osd({
   hint,
   actionLabel,
   onAction,
+  secondaryActionLabel,
+  onSecondaryAction,
 }: OsdProps) {
   if (variant === "corner") {
     return (
@@ -34,19 +38,36 @@ export function Osd({
         ? styles.error
         : "";
   const role = variant === "error" ? "alert" : "status";
+  const hasPrimaryAction = Boolean(actionLabel && onAction);
+  const hasSecondaryAction = Boolean(
+    secondaryActionLabel && onSecondaryAction,
+  );
 
   return (
     <div className={`${styles.osd} ${variantClass}`.trim()} role={role}>
       <p className={styles.title}>{title}</p>
       {text ? <p className={styles.text}>{text}</p> : null}
-      {actionLabel && onAction ? (
-        <button
-          type="button"
-          className={styles.actionButton}
-          onClick={onAction}
-        >
-          {actionLabel}
-        </button>
+      {hasPrimaryAction || hasSecondaryAction ? (
+        <div className={styles.actions}>
+          {actionLabel && onAction ? (
+            <button
+              type="button"
+              className={styles.actionButton}
+              onClick={onAction}
+            >
+              {actionLabel}
+            </button>
+          ) : null}
+          {secondaryActionLabel && onSecondaryAction ? (
+            <button
+              type="button"
+              className={styles.secondaryActionButton}
+              onClick={onSecondaryAction}
+            >
+              {secondaryActionLabel}
+            </button>
+          ) : null}
+        </div>
       ) : null}
       {hint ? <p className={styles.hint}>{hint}</p> : null}
     </div>

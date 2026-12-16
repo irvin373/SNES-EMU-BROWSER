@@ -31,4 +31,24 @@ describe("Osd", () => {
     fireEvent.click(screen.getByRole("button", { name: "Elegir otro ROM" }));
     expect(onAction).toHaveBeenCalledTimes(1);
   });
+
+  it("renders secondary action button alongside primary action and invokes its callback", () => {
+    const onAction = vi.fn();
+    const onSecondaryAction = vi.fn();
+    render(
+      <Osd
+        title="Sin señal"
+        actionLabel="Elegir ROM"
+        onAction={onAction}
+        secondaryActionLabel="Cargar smw_peach.sfc"
+        onSecondaryAction={onSecondaryAction}
+      />,
+    );
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Cargar smw_peach.sfc" }),
+    );
+    expect(onSecondaryAction).toHaveBeenCalledTimes(1);
+    expect(onAction).not.toHaveBeenCalled();
+  });
 });

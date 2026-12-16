@@ -54,6 +54,14 @@
   color: var(--color-phosphor);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
 .actionButton {
   font-family: var(--font-osd);
   font-size: var(--size-osd-md);
@@ -61,6 +69,7 @@
   background: var(--color-primary);
   border: 0;
   padding: 10px 18px;
+  min-block-size: 24px;
   cursor: pointer;
 }
 
@@ -69,6 +78,26 @@
 }
 
 .actionButton:focus-visible {
+  outline: 3px solid var(--color-phosphor);
+  outline-offset: 4px;
+}
+
+.secondaryActionButton {
+  font-family: var(--font-osd);
+  font-size: var(--size-osd-md);
+  color: var(--color-phosphor);
+  background: transparent;
+  border: 2px solid var(--color-phosphor);
+  padding: 8px 16px;
+  min-block-size: 24px;
+  cursor: pointer;
+}
+
+.secondaryActionButton:hover {
+  background: rgba(184, 242, 223, 0.14);
+}
+
+.secondaryActionButton:focus-visible {
   outline: 3px solid var(--color-phosphor);
   outline-offset: 4px;
 }

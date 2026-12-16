@@ -42,4 +42,30 @@ describe("RomDropZone", () => {
     expect(onFile).toHaveBeenCalledWith(file);
     expect(screen.getByText("Sin señal")).toBeInTheDocument();
   });
+
+  it("renders demo autoload button in idle state and invokes onLoadDemo when clicked", () => {
+    const onFile = vi.fn();
+    const onLoadDemo = vi.fn();
+    const { rerender } = render(
+      <RomDropZone onFile={onFile} onLoadDemo={onLoadDemo} />,
+    );
+
+    const demoButton = screen.getByRole("button", {
+      name: "Cargar smw_peach.sfc",
+    });
+    fireEvent.click(demoButton);
+    expect(onLoadDemo).toHaveBeenCalledTimes(1);
+
+    rerender(
+      <RomDropZone
+        onFile={onFile}
+        onLoadDemo={onLoadDemo}
+        status="loading"
+        fileName="smw_peach.sfc"
+      />,
+    );
+    expect(
+      screen.queryByRole("button", { name: "Cargar smw_peach.sfc" }),
+    ).not.toBeInTheDocument();
+  });
 });

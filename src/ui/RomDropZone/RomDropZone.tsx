@@ -12,6 +12,7 @@ export type RomDropZoneStatus = "idle" | "loading" | "invalid";
 
 export interface RomDropZoneProps {
   onFile: (file: File) => void;
+  onLoadDemo?: () => void;
   status?: RomDropZoneStatus;
   fileName?: string;
   onResetInvalid?: () => void;
@@ -19,6 +20,7 @@ export interface RomDropZoneProps {
 
 export function RomDropZone({
   onFile,
+  onLoadDemo,
   status = "idle",
   fileName,
   onResetInvalid,
@@ -119,6 +121,8 @@ export function RomDropZone({
           text={COPY.osd.noSignalText}
           actionLabel={COPY.osd.pickRomButton}
           onAction={openFilePicker}
+          secondaryActionLabel={onLoadDemo ? COPY.demo.loadButton : undefined}
+          onSecondaryAction={onLoadDemo}
           hint={COPY.osd.noSignalHint}
         />
       )}

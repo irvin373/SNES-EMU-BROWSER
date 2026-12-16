@@ -50,4 +50,8 @@ export const COPY = {
     ] satisfies readonly ControlLegendItem[],
     note: "También funciona con un mando USB o Bluetooth.",
   },
+  demo: {
+    loadButton: "Cargar smw_peach.sfc",
+    fileName: "smw_peach.sfc",
+  },
 } as const;

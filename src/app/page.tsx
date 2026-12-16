@@ -18,6 +18,7 @@ export default function HomePage() {
     canvasRef,
     screenRef,
     selectFile,
+    loadDemoRom,
     resetInvalid,
     togglePause,
     restart,
@@ -84,6 +85,9 @@ export default function HomePage() {
             fileName={fileName}
             onFile={(file) => {
               void selectFile(file);
+            }}
+            onLoadDemo={() => {
+              void loadDemoRom();
             }}
             onResetInvalid={resetInvalid}
           />

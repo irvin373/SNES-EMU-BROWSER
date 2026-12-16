@@ -186,4 +186,64 @@ describe("useConsole", () => {
     expect(result.current.status).toBe("invalid-file");
     expect(document.title).toBe("Archivo no válido · snes-web");
   });
+
+  it("autoloads smw_peach.sfc via fetchRom and launches the emulator", async () => {
+    const romBytes = new Uint8Array(512 * KIB);
+    const fetchRom = vi.fn(
+      async () =>
+        new Response(romBytes, {
+          status: 200,
+          headers: { "Content-Type": "application/octet-stream" },
+        }),
+    );
+    const emulator = makeMockEmulator();
+
+    const { result } = renderHook(() =>
+      useConsole({
+        createEmulator: () => emulator,
+        isSupported: () => true,
+        fetchRom,
+      }),
+    );
+
+    const canvas = document.createElement("canvas");
+    result.current.canvasRef.current = canvas;
+
+    await act(async () => {
+      await result.current.loadDemoRom();
+    });
+
+    expect(fetchRom).toHaveBeenCalledWith("/smw_peach.sfc");
+    expect(emulator.launch).toHaveBeenCalledWith(
+      expect.objectContaining({
+        name: "smw_peach.sfc",
+        size: 512 * KIB,
+      }),
+      canvas,
+    );
+    expect(result.current.status).toBe("playing");
+    expect(result.current.fileName).toBe("smw_peach.sfc");
+  });
+
+  it("transitions to invalid-file when demo ROM fetch fails", async () => {
+    const fetchRom = vi.fn(async () => new Response(null, { status: 404 }));
+    const emulator = makeMockEmulator();
+
+    const { result } = renderHook(() =>
+      useConsole({
+        createEmulator: () => emulator,
+        isSupported: () => true,
+        fetchRom,
+      }),
+    );
+
+    result.current.canvasRef.current = document.createElement("canvas");
+
+    await act(async () => {
+      await result.current.loadDemoRom();
+    });
+
+    expect(emulator.launch).not.toHaveBeenCalled();
+    expect(result.current.status).toBe("invalid-file");
+  });
 });

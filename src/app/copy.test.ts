@@ -53,5 +53,10 @@ describe("COPY registry", () => {
       { label: "Start", keys: ["Enter"] },
       { label: "Select", keys: ["Shift derecho"] },
     ]);
+
+    expect(COPY.demo).toEqual({
+      loadButton: "Cargar smw_peach.sfc",
+      fileName: "smw_peach.sfc",
+    });
   });
 });

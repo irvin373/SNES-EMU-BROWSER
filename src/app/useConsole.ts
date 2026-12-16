@@ -126,6 +126,7 @@ export function getPageTitle(status: ConsoleStatus): string {
 export interface UseConsoleDependencies {
   createEmulator?: () => EmulatorController;
   isSupported?: () => boolean;
+  fetchRom?: (url: string) => Promise<Response>;
 }
 
 export interface UseConsoleResult {
@@ -136,6 +137,7 @@ export interface UseConsoleResult {
   canvasRef: RefObject<HTMLCanvasElement | null>;
   screenRef: RefObject<HTMLDivElement | null>;
   selectFile: (file: File) => Promise<void>;
+  loadDemoRom: () => Promise<void>;
   resetInvalid: () => void;
   togglePause: () => void;
   restart: () => void;
@@ -143,6 +145,15 @@ export interface UseConsoleResult {
   requestFullscreen: () => Promise<void>;
 }
 
+export function getDemoRomUrl(): string {
+  const rawBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const basePath = rawBasePath.endsWith("/")
+    ? rawBasePath.slice(0, -1)
+    : rawBasePath;
+  return `${basePath}/${COPY.demo.fileName}`;
+}
+
+const defaultFetchRom = (url: string) => fetch(url);
 const subscribeNoop = () => () => {};
 const getServerSupportSnapshot = () => true;
 
@@ -151,6 +162,7 @@ export function useConsole(
 ): UseConsoleResult {
   const createEmulatorFn = deps.createEmulator ?? defaultCreateEmulator;
   const isSupportedFn = deps.isSupported ?? defaultIsSupported;
+  const fetchRomFn = deps.fetchRom ?? defaultFetchRom;
 
   const supported = useSyncExternalStore(
     subscribeNoop,
@@ -228,6 +240,32 @@ export function useConsole(
     dispatch({ type: "RESET_INVALID" });
   }, []);
 
+  const loadDemoRom = useCallback(async (): Promise<void> => {
+    if (!supported || state.status === "loading") {
+      return;
+    }
+
+    dispatch({ type: "LOAD_START", fileName: COPY.demo.fileName });
+
+    try {
+      const response = await fetchRomFn(getDemoRomUrl());
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const buffer = await response.arrayBuffer();
+      if (!mountedRef.current) {
+        return;
+      }
+      const file = new File([buffer], COPY.demo.fileName);
+      await selectFile(file);
+    } catch {
+      emulatorRef.current?.exit();
+      if (mountedRef.current) {
+        dispatch({ type: "LOAD_INVALID" });
+      }
+    }
+  }, [fetchRomFn, selectFile, state.status, supported]);
+
   const togglePause = useCallback(() => {
     if (status === "playing") {
       getEmulator().pause();
@@ -278,6 +316,7 @@ export function useConsole(
     canvasRef,
     screenRef,
     selectFile,
+    loadDemoRom,
     resetInvalid,
     togglePause,
     restart,

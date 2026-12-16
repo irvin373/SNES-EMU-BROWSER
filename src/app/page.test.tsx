@@ -17,6 +17,9 @@ describe("HomePage", () => {
     expect(
       screen.getByRole("button", { name: "Elegir ROM" }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Cargar smw_peach.sfc" }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Pausa" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Reiniciar" })).toBeDisabled();
     expect(
