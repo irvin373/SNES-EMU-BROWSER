@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -64,5 +65,20 @@ describe("RootLayout", () => {
       "utf8",
     );
     expect(layoutSource).toMatch(/import\s+["'](?:\.\.\/ui\/tokens\.css|@\/ui\/tokens\.css)["']/);
+  });
+
+  it("ships the custom SNES web favicon.ico in src/app/favicon.ico", () => {
+    const faviconBuffer = readFileSync(
+      path.resolve(process.cwd(), "src/app/favicon.ico"),
+    );
+
+    expect(faviconBuffer.subarray(0, 4)).toEqual(
+      Buffer.from([0x00, 0x00, 0x01, 0x00]),
+    );
+
+    const sha256 = createHash("sha256").update(faviconBuffer).digest("hex");
+    expect(sha256).toBe(
+      "a6d28e7ca4aea1bf76bdcec6716abefa2a05fe50d3cfca01b964e4e667578e5c",
+    );
   });
 });
